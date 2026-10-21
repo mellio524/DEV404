@@ -1990,6 +1990,34 @@ iframe {
   margin-left: 1rem;
 }
 
+.home-artist-links {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: bottom;
+  gap: 0.4rem;
+  max-width: 100%;
+  margin-left: 1rem;
+  font-size: 0.78rem;
+}
+
+.home-artist-links a {
+  color: #e8d6ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home-artist-links a:hover,
+.home-artist-links a:focus-visible {
+  color: white;
+}
+
+@media (max-width: 860px) {
+  .home-artist-links {
+    display: flex;
+    margin: 0.8rem 0 0;
+  }
+}
+
 .home-signal-panel {
   position: absolute;
   right: clamp(1rem, 5vw, 4rem);

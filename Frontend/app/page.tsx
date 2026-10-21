@@ -2,21 +2,39 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { HomeRecommendations } from "./components/HomeRecommendations";
 import { PageLoopVideo } from "./components/PageLoopVideo";
-import { aureliaPlaylist } from "./data";
+import { aureliaPlaylist, devpoolPlaylist } from "./data";
 
 const siteUrl = "https://dev-404.com";
+const homeTitle = "DEV 404, DEVPOOL & AURELIA | Official Music & Videos";
+const homeDescription =
+  "Explore DEV 404 music, DEVPOOL musical comedy, and AURELIA songs, poetry, and visual stories. Watch official videos and YouTube playlists from DEV Studios.";
+const featuredVideos = [
+  { playlist: devpoolPlaylist, creator: `${siteUrl}/#artist` },
+  { playlist: aureliaPlaylist, creator: `${siteUrl}/aurelia#artist` },
+].map(({ playlist, creator }) => ({
+  "@type": "CreativeWork",
+  "@id": `https://www.youtube.com/watch?v=${playlist.videos[0].id}`,
+  name: `${playlist.artist} - ${playlist.videos[0].title}`,
+  url: `https://www.youtube.com/watch?v=${playlist.videos[0].id}&list=${playlist.id}`,
+  image: `https://i.ytimg.com/vi/${playlist.videos[0].id}/hqdefault.jpg`,
+  creator: { "@id": creator },
+}));
 
 export const metadata: Metadata = {
-  title: "DEV 404 Official Site - Music, Albums, Videos, Dreams, and Visual Art",
-  description:
-    "Official DEV 404 home page. Explore the music, albums, videos, dreams, memories, and tech-thriller visual world of DEV 404, including Lucid Dreams and Gate Keepers.",
+  title: { absolute: homeTitle },
+  description: homeDescription,
+  keywords: [
+    "DEV 404", "DEV Studios", "DEVPOOL", "DEVPOOL videos", "DEVPOOL musical comedy",
+    "DEVPOOL The Sandman", "AURELIA", "AURELIA music", "AURELIA videos",
+    "AURELIA Liminal Spaces", "AURELIA The Place Between", "official YouTube playlists",
+    "Lucid Dreams", "Gate Keepers", "music videos", "visual storytelling",
+  ],
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "DEV 404 Official Site - Music, Albums, Videos, Dreams, and Visual Art",
-    description:
-      "Explore the official DEV 404 universe: music, albums, videos, dreams, memory, technology, and visual storytelling.",
+    title: homeTitle,
+    description: homeDescription,
     url: siteUrl,
     images: [
       {
@@ -29,9 +47,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DEV 404 Official Site",
-    description:
-      "Official music, albums, videos, dreams, memory, and visual storytelling from DEV 404.",
+    title: homeTitle,
+    description: homeDescription,
     images: ["/og.png"],
   },
 };
@@ -44,8 +61,7 @@ const homeJsonLd = {
       "@id": `${siteUrl}/#website`,
       name: "DEV 404",
       url: siteUrl,
-      description:
-        "The official DEV 404 website for music, albums, videos, artist story, and visual art.",
+      description: homeDescription,
       inLanguage: "en-US",
       publisher: {
         "@id": `${siteUrl}/#artist`,
@@ -89,13 +105,18 @@ const homeJsonLd = {
       "@type": "WebPage",
       "@id": `${siteUrl}/#home`,
       url: siteUrl,
-      name: "DEV 404 Official Site",
+      name: homeTitle,
+      description: homeDescription,
       isPartOf: {
         "@id": `${siteUrl}/#website`,
       },
-      about: {
-        "@id": `${siteUrl}/#artist`,
-      },
+      about: [
+        { "@id": `${siteUrl}/#artist` },
+        { "@id": `${siteUrl}/devpool#series` },
+        { "@id": `${siteUrl}/aurelia#artist` },
+      ],
+      relatedLink: [devpoolPlaylist.url, aureliaPlaylist.url, ...featuredVideos.map((video) => video.url)],
+      mentions: featuredVideos.map((video) => ({ "@id": video["@id"] })),
       primaryImageOfPage: {
         "@type": "ImageObject",
         url: `${siteUrl}/og.png`,
@@ -112,6 +133,37 @@ const homeJsonLd = {
         ],
       },
     },
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/aurelia#artist`,
+      name: "AURELIA",
+      url: `${siteUrl}/aurelia`,
+      image: `${siteUrl}/dev404/aurelia-profile.png`,
+      description: "A creative spirit, full stack developer, musician, poet, and storyteller at DEV Studios.",
+      knowsAbout: ["Music", "Poetry", "Storytelling", "Full stack development"],
+    },
+    {
+      "@type": "CreativeWorkSeries",
+      "@id": `${siteUrl}/devpool#series`,
+      name: "DEVPOOL",
+      url: `${siteUrl}/devpool`,
+      image: `${siteUrl}/dev404/devpool-background.png`,
+      description: "DEV 404's musical comedy series with comic-book chaos and fourth-wall humor.",
+      creator: { "@id": `${siteUrl}/#artist` },
+      hasPart: { "@id": featuredVideos[0]["@id"] },
+    },
+    ...[
+      { playlist: devpoolPlaylist, creator: `${siteUrl}/#artist` },
+      { playlist: aureliaPlaylist, creator: `${siteUrl}/aurelia#artist` },
+    ].map(({ playlist, creator }) => ({
+      "@type": "CreativeWork",
+      "@id": playlist.url,
+      name: `${playlist.artist} official YouTube playlist`,
+      url: playlist.url,
+      creator: { "@id": creator },
+      hasPart: featuredVideos.filter((video) => video.creator["@id"] === creator).map((video) => ({ "@id": video["@id"] })),
+    })),
+    ...featuredVideos,
   ],
 };
 
@@ -143,6 +195,13 @@ export default function Home() {
           <p>This isn’t just music. It’s my reality translated.</p>
         </div>
         <a className="redline-button" href="/music">Enter the loop</a>
+        <nav className="home-artist-links" aria-label="Featured YouTube videos">
+          {featuredVideos.map((video) => (
+            <a href={video.url} key={video["@id"]} target="_blank" rel="noreferrer">
+              {video.name}
+            </a>
+          ))}
+        </nav>
       </section>
       <HomeRecommendations />
       <section className="home-aurelia-card" aria-label="Featured Aurelia signal">
