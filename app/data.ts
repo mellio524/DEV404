@@ -1,3 +1,10 @@
+import playlistCatalog from "./playlist-catalog.json";
+
+export const officialPlaylists = playlistCatalog;
+export const aureliaPlaylist = playlistCatalog[0];
+export const dev404Playlist = playlistCatalog[1];
+export const devpoolPlaylist = playlistCatalog[2];
+
 export type DoorId = "home" | "music" | "videos" | "devpool" | "studios" | "aurelia" | "about";
 
 export type NavRoom = {
@@ -41,6 +48,7 @@ export type Video = {
   zone: VideoZone;
   meta: string;
   note: string;
+  playlistId?: string;
 };
 
 export const navRooms: NavRoom[] = [
@@ -213,7 +221,7 @@ export const albums: Album[] = [
   },
 ];
 
-export const videos: Video[] = [
+const archiveVideos: Video[] = [
   { id: "ZtORD9vtNhc", title: "AURELIA - The Place Between", zone: "Aurelia", meta: "new", note: "A purple DEV Studios signal where code, poetry, music, and story meet in the space between." },
   { id: "FoMBCPYl_XM", title: "Rivers Run Backwards", zone: "New Signal", meta: "new", note: "A new DEV 404 signal pulling time, memory, and motion against the current." },
   { id: "ANAgm2nXBrA", title: "Knock Knock", zone: "New Signal", meta: "new", note: "A darker DEV 404 transmission at the door, built like a warning that learned the rhythm." },
@@ -268,7 +276,28 @@ export const videos: Video[] = [
   { id: "wf-Ca7bXudw", title: "Cell Block Ghost", zone: "Archive", meta: "1 year ago", note: "A locked room with a voice still inside." },
 ];
 
+const playlistVideos: Video[] = officialPlaylists.flatMap((playlist) =>
+  playlist.videos.map((video) => {
+    const archived = archiveVideos.find((item) => item.id === video.id);
+    return {
+      ...video,
+      zone: archived?.zone ?? (playlist.artist === "Aurelia" ? "Aurelia" : playlist.artist === "DEVPOOL" ? "DEVPOOL" : "New Signal"),
+      meta: archived?.meta ?? "Official playlist",
+      note: archived?.note ?? `${video.title} from the official ${playlist.artist} playlist.`,
+      playlistId: playlist.id,
+    };
+  }),
+);
+
+export const videos: Video[] = [
+  ...playlistVideos,
+  ...archiveVideos.filter((video) => !playlistVideos.some((item) => item.id === video.id)),
+];
+
 export const sourceLinks = {
+  aureliaPlaylist: aureliaPlaylist.url,
+  dev404Playlist: dev404Playlist.url,
+  devpoolPlaylist: devpoolPlaylist.url,
   videos: "https://www.youtube.com/@DEV_Music_404/videos",
   releases: "https://www.youtube.com/@DEV_Music_404/releases",
   home: "https://dev-404.com/",

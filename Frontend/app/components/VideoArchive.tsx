@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
-import { sourceLinks, videos } from "../data";
+import { officialPlaylists, sourceLinks, videos } from "../data";
 
 const zones = ["All", ...Array.from(new Set(videos.map((video) => video.zone)))];
 
@@ -11,8 +11,20 @@ export function VideoArchive() {
   const [activeZone, setActiveZone] = useState("All");
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
   const activeVideo = videos[activeIndex];
-  const filteredVideos = activeZone === "All" ? videos : videos.filter((video) => video.zone === activeZone);
-  const upcomingVideos = Array.from({ length: 4 }, (_, index) => videos[(activeIndex + index + 1) % videos.length]);
+  const activePlaylist = officialPlaylists.find((playlist) => playlist.artist === activeZone);
+  const filteredVideos = activePlaylist
+    ? activePlaylist.videos.map((item) => videos.find((video) => video.id === item.id)!)
+    : activeZone === "All" ? videos : videos.filter((video) => video.zone === activeZone);
+  const filteredIndex = filteredVideos.findIndex((video) => video.id === activeVideo.id);
+  const upcomingVideos = Array.from({ length: Math.min(4, filteredVideos.length) }, (_, index) =>
+    filteredVideos[(filteredIndex + index + 1) % filteredVideos.length]);
+
+  function selectZone(zone: string) {
+    setActiveZone(zone);
+    const playlist = officialPlaylists.find((item) => item.artist === zone);
+    const first = playlist?.videos[0] ?? videos.find((video) => zone === "All" || video.zone === zone);
+    if (first) selectVideo(first.id);
+  }
 
   function selectVideo(videoId: string) {
     const nextIndex = videos.findIndex((video) => video.id === videoId);
@@ -20,7 +32,8 @@ export function VideoArchive() {
   }
 
   function step(direction: -1 | 1) {
-    setActiveIndex((current) => (current + direction + videos.length) % videos.length);
+    const next = filteredVideos[(filteredIndex + direction + filteredVideos.length) % filteredVideos.length];
+    if (next) selectVideo(next.id);
   }
 
   function handlePointerMove(event: PointerEvent<HTMLElement>) {
@@ -51,7 +64,8 @@ export function VideoArchive() {
           <iframe
             key={activeVideo.id}
             title={activeVideo.title}
-            src={`https://www.youtube.com/embed/${activeVideo.id}`}
+            src={`https://www.youtube.com/embed/${activeVideo.id}${activeVideo.playlistId ? `?list=${activeVideo.playlistId}` : ""}`}
+            referrerPolicy="strict-origin-when-cross-origin"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />
@@ -62,7 +76,7 @@ export function VideoArchive() {
             Prev
           </button>
           <div>
-            <b>{String(activeIndex + 1).padStart(2, "0")} / {String(videos.length).padStart(2, "0")}</b>
+            <b>{String(filteredIndex + 1).padStart(2, "0")} / {String(filteredVideos.length).padStart(2, "0")}</b>
             <span>{activeVideo.note}</span>
           </div>
           <button onClick={() => step(1)} aria-label="Next video">
@@ -86,17 +100,18 @@ export function VideoArchive() {
             <p>Visual archive</p>
             <h2>Dream Library</h2>
           </div>
-          <a href={sourceLinks.videos} target="_blank" rel="noreferrer">
-            Official channel
+          <a href={activePlaylist?.url ?? sourceLinks.videos} target="_blank" rel="noreferrer">
+            {activePlaylist ? "Open playlist" : "Official channel"}
           </a>
         </div>
 
         <div className="video-zone-tabs" aria-label="Video category filters">
-          {zones.map((zone) => (
+          {[...new Set(["All", ...officialPlaylists.map((playlist) => playlist.artist), ...zones])].map((zone) => (
             <button
               className={activeZone === zone ? "active" : ""}
               key={zone}
-              onClick={() => setActiveZone(zone)}
+              aria-pressed={activeZone === zone}
+              onClick={() => selectZone(zone)}
             >
               {zone}
             </button>

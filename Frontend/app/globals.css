@@ -5694,6 +5694,48 @@ iframe {
   box-shadow: inset 0 0 1.4rem rgba(108, 178, 232, 0.08);
 }
 
+.artist-playlist {
+  min-width: 0;
+}
+
+.artist-playlist-tracks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+
+.artist-playlist-tracks button {
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+  color: #f6efff;
+  background: #100c18;
+  border: 1px solid rgba(200, 109, 255, 0.35);
+  cursor: pointer;
+}
+
+.artist-playlist-tracks button[aria-pressed="true"],
+.artist-playlist-tracks button:hover,
+.artist-playlist-tracks button:focus-visible {
+  border-color: #c86dff;
+  outline: 1px solid #c86dff;
+}
+
+.artist-playlist-tracks img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.artist-playlist-tracks span {
+  display: block;
+  padding: 0.55rem;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
 /* AURELIA artist room */
 .aurelia-page {
   --aurelia-violet: #c86dff;

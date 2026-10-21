@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { sourceLinks } from "../data";
+import { aureliaPlaylist } from "../data";
+import { ArtistPlaylist } from "../components/ArtistPlaylist";
 
 const siteUrl = "https://dev-404.com";
 
@@ -94,23 +95,16 @@ export default function AureliaPage() {
       </section>
 
       <section className="aurelia-feature" aria-label="Featured AURELIA video">
-        <div className="aurelia-video-shell">
-          <iframe
-            title="AURELIA - The Place Between"
-            src="https://www.youtube.com/embed/ZtORD9vtNhc"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        </div>
+        <ArtistPlaylist playlist={aureliaPlaylist} />
         <div className="aurelia-feature-copy">
-          <p className="ref-kicker">Featured video</p>
-          <h2>AURELIA - The Place Between</h2>
+          <p className="ref-kicker">Official playlist</p>
+          <h2>AURELIA</h2>
           <p>
             A new doorway in the DEV Studios archive, built from purple light, digital dream logic,
             and the pull between code, memory, and imagination.
           </p>
-          <a href={sourceLinks.aureliaVideo} target="_blank" rel="noreferrer">
-            Watch on YouTube
+          <a href={aureliaPlaylist.url} target="_blank" rel="noreferrer">
+            Open playlist on YouTube
           </a>
         </div>
       </section>

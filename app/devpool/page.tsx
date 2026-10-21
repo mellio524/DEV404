@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { PageLoopVideo } from "../components/PageLoopVideo";
-import { sourceLinks } from "../data";
+import { devpoolPlaylist, sourceLinks } from "../data";
 
 export const metadata: Metadata = {
   title: "DEVPOOL - DEV 404",
@@ -41,45 +41,6 @@ const stickers = [
   { label: "DEVPOOL duplicate", x: "100%", y: "100%" },
 ];
 
-const devpoolEpisodes = [
-  {
-    number: "02",
-    title: "DEVPOOL Episode 2",
-    id: "n2XY4DputvU",
-    href: sourceLinks.devpoolEpisode2,
-  },
-  {
-    number: "03",
-    title: "DEVPOOL Episode 3",
-    id: "j-IHuASxKS4",
-    href: sourceLinks.devpoolEpisode3,
-  },
-  {
-    number: "04",
-    title: "DEVPOOL: No Refunds",
-    id: "AkH11AdWw1o",
-    href: sourceLinks.devpoolEpisode4,
-  },
-  {
-    number: "05",
-    title: "DEVPOOL: Run It Local",
-    id: "mUoWE-sbFgc",
-    href: sourceLinks.devpoolEpisode5,
-  },
-  {
-    number: "06",
-    title: "DEVPOOL: The Puppet Master",
-    id: "uyKSeeh2lZU",
-    href: sourceLinks.devpoolEpisode6,
-  },
-  {
-    number: "07",
-    title: "DEVPOOL: Resonance",
-    id: "Vg8Pa9TByH8",
-    href: sourceLinks.devpoolEpisode7,
-  },
-];
-
 export default function DevpoolPage() {
   return (
     <main
@@ -96,8 +57,8 @@ export default function DevpoolPage() {
             comic-book chaos, red eyes, broken city alarms, and a hero who knows the script is already acting weird.
           </p>
           <div className="devpool-actions">
-            <a href={sourceLinks.devpoolVideo} target="_blank" rel="noreferrer">
-              Watch on YouTube
+            <a href={devpoolPlaylist.url} target="_blank" rel="noreferrer">
+              Watch the playlist
             </a>
             <a href={sourceLinks.devpoolAlbum} target="_blank" rel="noreferrer">
               Play the album
@@ -108,8 +69,9 @@ export default function DevpoolPage() {
         <div className="devpool-player" aria-label="DEVPOOL video and album player">
           <div className="devpool-screen">
             <iframe
-              title="DEVPOOL official video"
-              src="https://www.youtube.com/embed/QaKdzmtIwz0"
+              title="DEVPOOL official playlist"
+              src={`https://www.youtube.com/embed/videoseries?list=${devpoolPlaylist.id}`}
+              referrerPolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
@@ -132,20 +94,22 @@ export default function DevpoolPage() {
           <h2>Episode Vault</h2>
         </div>
         <div className="devpool-episode-grid">
-          {devpoolEpisodes.map((episode) => (
+          {devpoolPlaylist.videos.map((episode, index) => (
             <article className="devpool-episode-card" key={episode.id}>
               <div className="devpool-episode-screen">
                 <iframe
                   title={episode.title}
-                  src={`https://www.youtube.com/embed/${episode.id}`}
+                  src={`https://www.youtube.com/embed/${episode.id}?list=${devpoolPlaylist.id}`}
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                 />
               </div>
               <div className="devpool-episode-copy">
-                <span>Episode {episode.number}</span>
+                <span>Playlist {String(index + 1).padStart(2, "0")}</span>
                 <h3>{episode.title}</h3>
-                <a href={episode.href} target="_blank" rel="noreferrer">
+                <a href={`https://www.youtube.com/watch?v=${episode.id}&list=${devpoolPlaylist.id}`} target="_blank" rel="noreferrer">
                   Open signal
                 </a>
               </div>
