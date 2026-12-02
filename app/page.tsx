@@ -5,9 +5,14 @@ import { PageLoopVideo } from "./components/PageLoopVideo";
 import { aureliaPlaylist, devpoolPlaylist } from "./data";
 
 const siteUrl = "https://dev-404.com";
-const homeTitle = "DEV 404, DEVPOOL & AURELIA | Official Music & Videos";
+const homeTitle = "DEV 404, DEVPOOL & AURELIA | Music, Videos & Sound of Combat";
 const homeDescription =
-  "Explore DEV 404 music, DEVPOOL musical comedy, and AURELIA songs, poetry, and visual stories. Watch official videos and YouTube playlists from DEV Studios.";
+  "Explore DEV 404 music, AURELIA videos, and DEVPOOL: Sound of Combat, the upcoming third-person arcade fighting game from DEV Studios targeting early 2027.";
+const gameUrl = `${siteUrl}/game`;
+const gameCutscenes = [
+  { name: "The Null Director", id: "jphoDSUouZo" },
+  { name: "DEVPOOL - Night Fall", id: "BrD7vTBC25Q" },
+];
 const featuredVideos = [
   { playlist: devpoolPlaylist, creator: `${siteUrl}/#artist` },
   { playlist: aureliaPlaylist, creator: `${siteUrl}/aurelia#artist` },
@@ -28,6 +33,9 @@ export const metadata: Metadata = {
     "DEVPOOL The Sandman", "AURELIA", "AURELIA music", "AURELIA videos",
     "AURELIA Liminal Spaces", "AURELIA The Place Between", "official YouTube playlists",
     "Lucid Dreams", "Gate Keepers", "music videos", "visual storytelling",
+    "DEVPOOL: Sound of Combat", "DEVPOOL game", "Sound of Combat game",
+    "third-person fighting game", "arcade fighting", "cinematic music-video cutscenes",
+    "DEV Studios games", "The Null Director", "DEVPOOL Night Fall", "upcoming games 2027",
   ],
   alternates: {
     canonical: "/",
@@ -114,8 +122,9 @@ const homeJsonLd = {
         { "@id": `${siteUrl}/#artist` },
         { "@id": `${siteUrl}/devpool#series` },
         { "@id": `${siteUrl}/aurelia#artist` },
+        { "@id": `${gameUrl}#game` },
       ],
-      relatedLink: [devpoolPlaylist.url, aureliaPlaylist.url, ...featuredVideos.map((video) => video.url)],
+      relatedLink: [gameUrl, ...gameCutscenes.map((scene) => `https://youtu.be/${scene.id}`), devpoolPlaylist.url, aureliaPlaylist.url, ...featuredVideos.map((video) => video.url)],
       mentions: featuredVideos.map((video) => ({ "@id": video["@id"] })),
       primaryImageOfPage: {
         "@type": "ImageObject",
@@ -164,6 +173,22 @@ const homeJsonLd = {
       hasPart: featuredVideos.filter((video) => video.creator["@id"] === creator).map((video) => ({ "@id": video["@id"] })),
     })),
     ...featuredVideos,
+    {
+      "@type": "VideoGame",
+      "@id": `${gameUrl}#game`,
+      name: "DEVPOOL: Sound of Combat",
+      url: gameUrl,
+      image: `${siteUrl}/dev404/devpool-game-menu.png`,
+      description: "An upcoming DEV Studios game combining third-person action, arcade fighting, and cinematic music-video cutscenes in the Sandman's dream world. In development, targeting early 2027.",
+      genre: ["Action", "Fighting"],
+      creator: { "@type": "Organization", name: "DEV Studios", url: `${siteUrl}/studios` },
+      subjectOf: gameCutscenes.map((scene) => ({
+        "@type": "CreativeWork",
+        name: `${scene.name} - Sound of Combat prerelease cutscene`,
+        url: `https://youtu.be/${scene.id}`,
+        image: `https://i.ytimg.com/vi/${scene.id}/hqdefault.jpg`,
+      })),
+    },
   ],
 };
 

@@ -138,6 +138,16 @@ export function HomeRecommendations() {
           </article>
         ))}
       </div>
+      <aside className="recommend-game" aria-labelledby="recommend-game-title">
+        <p>Upcoming game / Targeting early 2027</p>
+        <h2 id="recommend-game-title"><a href="/game">DEVPOOL: Sound of Combat</a></h2>
+        <p>Third-person action meets arcade fighting and cinematic music-video cutscenes in the Sandman's dream world.</p>
+        <nav aria-label="Sound of Combat previews">
+          <a href="/game">Explore the game</a>
+          <a href="https://youtu.be/jphoDSUouZo" target="_blank" rel="noreferrer">The Null Director cutscene</a>
+          <a href="https://youtu.be/BrD7vTBC25Q" target="_blank" rel="noreferrer">Night Fall cutscene</a>
+        </nav>
+      </aside>
     </section>
   );
 }

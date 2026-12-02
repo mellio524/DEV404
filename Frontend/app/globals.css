@@ -2109,6 +2109,20 @@ iframe {
     0 0 2.2rem rgba(103, 232, 255, 0.12);
 }
 
+.recommend-game {
+  position: relative;
+  z-index: 2;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 47, 63, 0.4);
+}
+
+.recommend-game p { margin: 0 0 0.7rem; font-size: 0.875rem; line-height: 1.6; color: #d0cbd2; }
+.recommend-game h2 { margin: 0 0 0.7rem; font-size: 1.3rem; line-height: 1.2; color: white; }
+.recommend-game nav { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; font-size: 0.875rem; }
+.recommend-game nav a { color: #ff939c; text-decoration: underline; text-underline-offset: 3px; }
+.recommend-game a:hover, .recommend-game a:focus-visible { color: white; }
+
 .home-aurelia-card {
   position: absolute;
   z-index: 6;
