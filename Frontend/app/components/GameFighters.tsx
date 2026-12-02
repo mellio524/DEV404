@@ -11,13 +11,14 @@ const fighters = [
 
 export function GameFighters() {
   const [selected, setSelected] = useState(fighters[0]);
-  const [motion, setMotion] = useState(true);
+  const [motion, setMotion] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setMotion(!preference.matches);
-    update(); preference.addEventListener("change", update);
-    return () => preference.removeEventListener("change", update);
+    const desktop = window.matchMedia("(min-width: 861px)");
+    const update = () => setMotion(desktop.matches && !preference.matches);
+    update(); preference.addEventListener("change", update); desktop.addEventListener("change", update);
+    return () => { preference.removeEventListener("change", update); desktop.removeEventListener("change", update); };
   }, []);
   useEffect(() => {
     const videos = root.current?.querySelectorAll("video");

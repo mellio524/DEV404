@@ -28,7 +28,7 @@ export default function GamePage() {
     <main className="combat-page combat-concept">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(gameSchema) }} />
       <section className="combat-hero" aria-labelledby="combat-title">
-        <img className="combat-hero-art" src="/dev404/combat-hero-clean.png" alt="DEVPOOL ready to fight in a fractured dream city" fetchPriority="high" />
+        <picture className="combat-hero-picture"><source media="(max-width: 860px)" srcSet="/dev404/combat-hero-mobile.webp" /><img className="combat-hero-art" src="/dev404/combat-hero-clean.png" alt="DEVPOOL ready to fight in a fractured dream city" fetchPriority="high" /></picture>
         <div className="combat-hero-copy">
           <p className="combat-eyebrow">DEV Studios / In development</p>
           <h1 id="combat-title">DEVPOOL<span>Sound of Combat</span></h1>

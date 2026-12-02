@@ -15,6 +15,7 @@ export function MusicVault() {
   }
 
   function handlePointerMove(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType !== "mouse") return;
     const bounds = event.currentTarget.getBoundingClientRect();
     setCursor({
       x: (event.clientX - bounds.left) / bounds.width - 0.5,

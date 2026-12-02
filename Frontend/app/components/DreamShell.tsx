@@ -23,10 +23,42 @@ const socialLinks = [
 export function DreamShell({ children }: DreamShellProps) {
   const shellRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const currentPath = pathname === "/" ? pathname : pathname.replace(/\/$/, "");
   const [phase, setPhase] = useState<"idle" | "closing" | "opening">("opening");
   const [target, setTarget] = useState("DEV 404");
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 861px)");
+    const closeOnDesktop = () => { if (desktop.matches) setMenuOpen(false); };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    function handleKeys(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+      if (event.key === "Tab") {
+        const controls = Array.from(headerRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? []).filter((button) => button.getClientRects().length);
+        const first = controls[0], last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
+    }
+    window.addEventListener("keydown", handleKeys);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeys);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const header = headerRef.current;
@@ -45,7 +77,9 @@ export function DreamShell({ children }: DreamShellProps) {
   }, [pathname]);
 
   function enterRoom(href: string, title: string) {
+    setMenuOpen(false);
     if (href === currentPath || phase === "closing") {
+      if (menuButtonRef.current?.getClientRects().length) menuButtonRef.current.focus();
       return;
     }
 
@@ -72,7 +106,8 @@ export function DreamShell({ children }: DreamShellProps) {
           />
         ))}
       </div>
-      <header ref={headerRef} className="top-deck dial-deck">
+      {menuOpen && <button className="mobile-menu-backdrop" aria-label="Close navigation" tabIndex={-1} onClick={() => { setMenuOpen(false); menuButtonRef.current?.focus(); }} />}
+      <header ref={headerRef} className={`top-deck dial-deck ${menuOpen ? "mobile-menu-open" : ""}`}>
         <button
           className="brand-lock"
           onClick={() => enterRoom("/", "Home")}
@@ -80,11 +115,15 @@ export function DreamShell({ children }: DreamShellProps) {
         >
           <b>DEV 404</b>
         </button>
-        <nav className="door-nav" aria-label="DEV 404 site tabs">
+        <button ref={menuButtonRef} className="mobile-menu-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="site-navigation" onClick={() => setMenuOpen(!menuOpen)}>
+          <span className="mobile-menu-glyph" aria-hidden="true"><i /><i /><i /></span>
+        </button>
+        <nav id="site-navigation" className="door-nav" aria-label="DEV 404 site tabs">
           {navRooms.map((room, index) => (
             <button
               key={room.id}
               className={currentPath === room.href ? "door-tab active" : "door-tab"}
+              aria-current={currentPath === room.href ? "page" : undefined}
               onClick={() => enterRoom(room.href, room.title)}
               style={{ "--door-index": index } as CSSProperties}
             >
@@ -94,10 +133,10 @@ export function DreamShell({ children }: DreamShellProps) {
           ))}
         </nav>
       </header>
-      <div className="world-perspective">
+      <div className="world-perspective" inert={menuOpen}>
         <div className="page-plane">{children}</div>
       </div>
-      <footer className="site-footer" aria-label="DEV 404 social links">
+      <footer className="site-footer" aria-label="DEV 404 social links" inert={menuOpen}>
         <span className="footer-signal">Signal links</span>
         <nav>
           {socialLinks.map((link) => (

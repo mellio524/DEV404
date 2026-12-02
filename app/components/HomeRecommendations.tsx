@@ -43,6 +43,7 @@ export function HomeRecommendations() {
       : `https://www.youtube.com/embed/videoseries?list=${active.albumId}`;
 
   function movePanel(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType !== "mouse") return;
     const rect = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width;
     const y = (event.clientY - rect.top) / rect.height;

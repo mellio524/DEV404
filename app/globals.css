@@ -6427,3 +6427,178 @@ iframe {
   .combat-fighters .combat-section-heading a { display: inline-block; margin-top: .8rem; }
   .fighter-card b { font-size: .875rem; }
 }
+
+/* Phone and tablet layouts leave desktop presentation unchanged. */
+.mobile-menu-toggle, .mobile-menu-backdrop { display: none; }
+
+@media (max-width: 860px) {
+  html { scroll-padding-top: 5.5rem; }
+  .dev-shell { --mobile-nav-top: env(safe-area-inset-top, 0px); --mobile-nav-height: var(--measured-nav-height, 4.5rem); }
+  .dev-shell .dial-deck.top-deck {
+    position: fixed; top: 0; left: 0; right: 0; width: 100%; height: auto;
+    min-height: 4rem; padding: calc(.5rem + env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px)) .5rem max(1rem, env(safe-area-inset-left, 0px));
+    grid-template-columns: minmax(0,1fr) 2.75rem; align-items: center; gap: 1rem;
+    background: rgba(9,10,13,.97); border: 0; border-bottom: 1px solid #ffffff24;
+    clip-path: none; border-radius: 0; transform: none; box-shadow: 0 3px 20px #0005;
+  }
+  .dev-shell .dial-deck .brand-lock { display: block; height: auto; min-height: 2.75rem; padding: 0; border: 0; background: none; box-shadow: none; }
+  .dev-shell .dial-deck .brand-lock b { font-size: 1.4rem; white-space: nowrap; letter-spacing: 0; }
+  .dev-shell .dial-deck .mobile-menu-toggle { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: .6rem; border: 1px solid #ffffff35; border-radius: 4px; background: #ffffff08; color: white; cursor: pointer; }
+  .mobile-menu-glyph { display: grid; gap: 5px; width: 20px; }
+  .mobile-menu-glyph i { height: 2px; width: 100%; background: currentColor; transform-origin: center; }
+  .mobile-menu-open .mobile-menu-glyph i:first-child { transform: translateY(7px) rotate(45deg); }
+  .mobile-menu-open .mobile-menu-glyph i:nth-child(2) { opacity: 0; }
+  .mobile-menu-open .mobile-menu-glyph i:last-child { transform: translateY(-7px) rotate(-45deg); }
+  .dev-shell .dial-deck .door-nav { display: none; }
+  .dev-shell .dial-deck.mobile-menu-open .door-nav {
+    position: absolute; display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+    inset: 100% 0 auto; gap: .5rem; padding: .85rem 1rem max(1rem,env(safe-area-inset-bottom,0px));
+    max-height: calc(100dvh - var(--mobile-nav-height)); overflow-y: auto;
+    background: #101014; border-bottom: 1px solid #ffffff30; box-shadow: 0 16px 28px #0008;
+  }
+  .dev-shell .dial-deck .door-tab { display: flex; justify-content: flex-start; align-items: center; padding: .85rem; min-height: 3.3rem; gap: .7rem; background: #ffffff04; border: 1px solid #ffffff14; border-radius: 4px; transform: none; clip-path: none; }
+  .dev-shell .dial-deck .door-tab small { display: none; }
+  .dev-shell .dial-deck .door-tab span { padding: 0; font: 700 .95rem/1.3 Arial,sans-serif; color: #eeedf2; white-space: normal; text-align: left; letter-spacing: 0; }
+  .dev-shell .dial-deck .door-tab.active { border-color: #ff344c80; background: #ff344c10; }
+  .dev-shell .dial-deck .door-tab.active span { color: #ff6d7d; }
+  .mobile-menu-backdrop { position: fixed; display: block; inset: 0; width: 100%; height: 100dvh; z-index: 199; padding: 0; border: 0; background: #0009; }
+  .dev-shell :is(button,a):focus-visible { outline: 2px solid #ff8290; outline-offset: 3px; }
+  main { max-width: 100%; }
+  main :is(h1,h2,h3,p,b,a,span) { overflow-wrap: anywhere; letter-spacing: 0; }
+  .cinema-copy, .home-copy, .about-copy { padding-top: calc(var(--mobile-nav-height) + 1.5rem); padding-inline: 1rem; }
+  .cinema-copy h1, .home-copy .static-title, .about-copy h1 { font-size: 3rem; line-height: 1; overflow-wrap: normal; }
+  .cinema-copy .ref-kicker { font-size: .875rem; }
+  .home-intro, .about-statement { padding: 1rem 0 1rem .9rem; }
+  .home-intro p, .about-statement p { font-size: 1rem; line-height: 1.7; }
+  .home-recommendations { max-height: none; overflow: visible; margin: 1rem; padding: .85rem; transform: none; }
+  .home-recommendations::after { opacity: .2; }
+  .recommend-header p { font-size: 1rem; }
+  .recommend-header span { font-size: .75rem; }
+  .recommend-mode { grid-template-columns: 1fr 1fr; }
+  .recommend-mode button { font-size: .875rem; min-height: 2.75rem; }
+  .recommend-main, .recommend-album { grid-template-columns: 5rem minmax(0,1fr); }
+  .recommend-main b, .recommend-album b { font-size: .95rem; }
+  .recommend-main small, .recommend-album small { font-size: .75rem; }
+  .home-aurelia-card { width: auto; margin: 1rem; grid-template-columns: 1fr; }
+  .home-aurelia-frame { width: 100%; aspect-ratio: 16 / 9; min-height: 0; }
+  .home-aurelia-card span { font-size: .875rem; }
+  .home-aurelia-card a { font-size: .875rem; min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .home-artist-links { font-size: .875rem; gap: .3rem; }
+  .home-artist-links a { display: flex; align-items: center; min-height: 2.75rem; }
+  .home-copy .redline-button { margin-top: 1rem; min-height: 3rem; }
+  .ref-music-stage, .dream-theatre { margin: 0; padding: .5rem 1rem 1rem; gap: 1rem; }
+  .music-library-panel, .music-player-panel, .theatre-screen-panel, .video-library-panel { border-radius: 6px; clip-path: none; padding: .85rem; }
+  .music-player-identity { grid-template-columns: 5.5rem minmax(0,1fr); gap: .8rem; }
+  .music-player-identity img { width: 5.5rem; aspect-ratio: 1; height: auto; object-fit: cover; }
+  .music-player-identity h2, .theatre-marquee h2 { font-size: 1.55rem; line-height: 1.15; }
+  .music-player-identity span { font-size: .95rem; }
+  .music-player-identity p, .music-player-topline, .music-section-head p, .music-section-head > span { font-size: .875rem; }
+  .music-player-controls { grid-template-columns: 4rem minmax(0,1fr) 4rem; align-items: center; }
+  .music-player-controls button, .theatre-console button { min-height: 2.75rem; font-size: .875rem; }
+  .music-player-controls span { font-size: .875rem; }
+  .album-vault-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
+  .album-vault-card { min-height: 0; aspect-ratio: 1; }
+  .album-vault-card img { min-height: 0; width: 100%; height: 100%; }
+  .album-card-copy { padding: .5rem; }
+  .album-card-copy b { font-size: .875rem; line-height: 1.2; }
+  .album-card-copy small { font-size: .75rem; }
+  .music-source-link, .video-library-head a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .875rem; }
+  .video-zone-tabs { width: 100%; gap: .5rem; padding-bottom: .5rem; overscroll-behavior-x: contain; }
+  .video-zone-tabs button { min-height: 2.75rem; font-size: .875rem; }
+  .video-library-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .6rem; }
+  .theatre-video-card { min-height: 9.5rem; clip-path: none; }
+  .theatre-video-card img { min-height: 9.5rem; }
+  .video-card-copy { padding: .6rem; }
+  .video-card-copy b { font-size: .875rem; line-height: 1.2; white-space: normal; }
+  .video-card-copy small { font-size: .75rem; }
+  .theatre-console { grid-template-columns: 3.5rem minmax(0,1fr) 3.5rem; gap: .5rem; }
+  .theatre-console span { display: none; }
+  .theatre-console b { font-size: .875rem; }
+  .theatre-reel-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .theatre-reel-strip button, .theatre-reel-strip img { min-height: 5rem; }
+  .devpool-hero, .studio-theatre, .aurelia-stage { padding-top: calc(var(--mobile-nav-height) + 1.5rem); }
+  .devpool-copy { min-width: 0; padding: 1rem .5rem 1rem 1rem; }
+  .devpool-copy h1 { font-size: 3rem; }
+  .devpool-copy > p:not(.ref-kicker), .studio-info p, .studio-soundtrack p { font-size: 1rem; }
+  .devpool-actions a, .devpool-episode-copy a, .studio-poster-card a, .studio-soundtrack a, .aurelia-feature-copy a { min-height: 2.75rem; font-size: .875rem; }
+  .devpool-player { clip-path: none; border-radius: 6px; }
+  .devpool-album { aspect-ratio: 16 / 9; }
+  .devpool-episode-copy h3 { font-size: 1.3rem; }
+  .devpool-vault-head h2, .studio-info h2, .studio-soundtrack h2, .video-library-head h2, .music-section-head h2 { font-size: 1.65rem; }
+  .devpool-sticker-wall { overflow: hidden; padding-inline: .3rem; }
+  .aurelia-stage, .aurelia-feature { min-width: 0; grid-template-columns: minmax(0,1fr); }
+  .aurelia-identity h1 { font-size: 2.6rem; line-height: 1; }
+  .aurelia-logo { width: 100%; }
+  .aurelia-identity > p:not(.ref-kicker), .aurelia-feature-copy p:not(.ref-kicker) { font-size: 1rem; }
+  .aurelia-tags span { font-size: .875rem; }
+  .artist-playlist-tracks { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .artist-playlist-tracks span { font-size: .875rem; padding: .5rem; }
+  .about-stats { grid-template-columns: 1fr; }
+  .about-stats b { font-size: 1rem; }
+  .dev-shell .site-footer { width: calc(100% - 2rem); position: relative; inset: auto; transform: none; padding: 1rem .5rem max(1rem,env(safe-area-inset-bottom,0px)); margin: .5rem auto 0; clip-path: none; }
+  .site-footer nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .site-footer a { min-height: 3.25rem; padding: .5rem; }
+  .site-footer a b { font-size: .875rem; }
+  .site-footer a span { font-size: .75rem; }
+  .footer-signal { font-size: .75rem; }
+  .combat-concept { padding-top: var(--mobile-nav-height); }
+  .combat-concept .combat-hero { min-height: 0; height: auto; display: flex; flex-direction: column; }
+  .combat-concept .combat-hero-art { position: static; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 85% center; }
+  .combat-concept .combat-hero-picture { display: block; }
+  .combat-concept .combat-hero::after { display: none; }
+  .combat-concept .combat-hero-copy { width: auto; margin: 0; padding: 1.75rem 1rem 2rem; }
+  .combat-concept .combat-hero h1 { font-size: 3rem; }
+  .combat-concept .combat-hero h1 span { font-size: 1.4rem; }
+  .combat-concept .combat-hook { font-size: 1.9rem; margin-top: 1.5rem; }
+  .combat-concept .combat-hero-actions { display: grid; grid-template-columns: 1fr; align-items: stretch; }
+  .combat-concept .combat-hero-actions a { font-size: 1rem; min-height: 3rem; }
+  .combat-concept .combat-hero-copy > p:not(.combat-hook):not(.combat-eyebrow) { font-size: 1rem; }
+  .combat-concept .combat-steps { gap: .4rem; }
+  .combat-steps a { min-height: 2.75rem; display: flex; align-items: center; justify-content: center; font-size: .875rem; }
+  .fighter-grid { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(78%,17rem); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; gap: .85rem; padding: .3rem; scrollbar-width: thin; }
+  .fighter-card { scroll-snap-align: start; scroll-margin-left: .3rem; }
+  .fighter-card b { font-size: 1rem; }
+  .fighter-tools button { min-height: 2.75rem; font-size: .875rem; }
+  .fighter-description { min-height: 7rem; }
+  .combat-concept .combat-scene-list { grid-template-columns: 1fr; }
+  .combat-concept .combat-scene-list button { grid-template-columns: 6rem minmax(0,1fr); padding: .6rem; min-height: 4rem; }
+  .combat-scene-list a { min-height: 2.75rem; display: flex; align-items: center; }
+  .combat-concept .combat-platforms { text-align: left; gap: 1rem; }
+  .combat-concept .combat-platforms dd { font-size: .875rem; }
+  .combat-concept .combat-release .combat-primary { width: 100%; min-height: 3rem; font-size: 1rem; }
+  .combat-concept .combat-release-note { font-size: .875rem; }
+  .combat-mode-grid p, .fighter-description p { font-size: 1rem; }
+  .ref-page::before, .devpool-sticker { animation: none; }
+  .home-copy .static-title, .home-copy .static-title::before, .home-copy .static-title::after { animation: none; }
+}
+
+@media (max-width: 360px) {
+  .video-library-grid { grid-template-columns: 1fr; }
+  .artist-playlist-tracks { grid-template-columns: 1fr 1fr; }
+  .music-player-identity { grid-template-columns: 4rem minmax(0,1fr); }
+  .music-player-identity img { width: 4rem; }
+}
+
+@media (max-width: 860px) {
+  .page-loop-video { filter: brightness(.42) saturate(.9); }
+  .music-player-panel { grid-template-columns: minmax(0,1fr); }
+  .music-player-panel > *, .music-player-identity > *, .music-library-panel > *, .theatre-screen-panel > *, .video-library-panel > * { min-width: 0; max-width: 100%; }
+  .music-player-identity span { white-space: normal; }
+  .ref-videos .video-copy { display: block; }
+  .studio-marquee h1 { font-size: 2.65rem; line-height: 1.1; overflow-wrap: normal; white-space: nowrap; }
+  .album-card-copy { left: .5rem; right: .5rem; bottom: .5rem; padding-left: .4rem; }
+  .album-card-copy b { white-space: normal; text-overflow: clip; overflow: visible; }
+  .video-card-copy b { text-overflow: clip; }
+  .album-vault-card:hover, .album-vault-card.active, .fighter-card:hover, .theatre-video-card:hover { transform: none; }
+  .album-vault-card { display: flex; flex-direction: column; aspect-ratio: auto; clip-path: none; }
+  .album-vault-card img { aspect-ratio: 1; height: auto; filter: none; transform: none; }
+  .album-vault-card::before, .album-vault-card::after, .theatre-video-card::before { display: none; }
+  .album-card-copy { position: static; width: 100%; padding: .65rem; min-height: 4.5rem; border: 0; background: #101014; }
+  .album-card-copy b { font-size: .875rem; }
+  .album-card-copy small { margin-top: .25rem; }
+  .theatre-video-card { display: flex; flex-direction: column; min-height: 0; }
+  .theatre-video-card img { width: 100%; height: auto; min-height: 0; aspect-ratio: 16 / 9; filter: none; transform: none; }
+  .video-card-copy { position: static; min-height: 5.5rem; width: 100%; padding: .65rem; background: #101014; }
+  .video-card-copy b { white-space: normal; line-height: 1.35; }
+  .video-card-copy small { margin-bottom: .3rem; }
+}
