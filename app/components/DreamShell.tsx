@@ -59,7 +59,7 @@ export function DreamShell({ children }: DreamShellProps) {
   }
 
   return (
-    <div ref={shellRef} className={`dev-shell ${phase !== "idle" ? `is-${phase}` : ""}`}>
+    <div ref={shellRef} className={`dev-shell ${currentPath === "/game" ? "game-shell" : ""} ${phase !== "idle" ? `is-${phase}` : ""}`}>
       <div className="signal-sky" aria-hidden="true" />
       <div className="scan-field" aria-hidden="true" />
       <div className="far-depth" aria-hidden="true">

@@ -21,8 +21,8 @@ export function GameCutscenes() {
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
         /> : <button className="combat-play" onClick={() => setPlaying(true)} aria-label={`Play ${selected.title}`}>
-          <img src={`https://i.ytimg.com/vi/${selected.id}/hqdefault.jpg`} alt="" />
-          <span>Play cutscene</span>
+          <img src={`https://i.ytimg.com/vi/${selected.id}/maxresdefault.jpg`} alt="" />
+          <span aria-hidden="true">&#9654;</span>
         </button>}
       </div>
       <div className="combat-scene-list" aria-label="Prerelease cutscenes">
