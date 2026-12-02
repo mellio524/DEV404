@@ -58,14 +58,14 @@ export function VideoArchive() {
             <p>Now showing</p>
             <h2>{activeVideo.title}</h2>
           </div>
-          <span>{activeVideo.zone}</span>
+          <span>{activePlaylist?.artist ?? activeVideo.zone}</span>
         </div>
 
         <div className="theatre-screen">
           <iframe
             key={activeVideo.id}
             title={activeVideo.title}
-            src={`https://www.youtube.com/embed/${activeVideo.id}${activeVideo.playlistId ? `?list=${activeVideo.playlistId}` : ""}`}
+            src={`https://www.youtube.com/embed/${activeVideo.id}${activePlaylist?.id || activeVideo.playlistId ? `?list=${activePlaylist?.id ?? activeVideo.playlistId}` : ""}`}
             referrerPolicy="strict-origin-when-cross-origin"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen

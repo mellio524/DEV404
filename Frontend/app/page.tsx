@@ -233,7 +233,7 @@ export default function Home() {
         <div className="home-aurelia-frame">
           <iframe
             title="AURELIA official playlist"
-            src={`https://www.youtube.com/embed/videoseries?list=${aureliaPlaylist.id}`}
+            src={`https://www.youtube.com/embed/${aureliaPlaylist.videos[0].id}?list=${aureliaPlaylist.id}`}
             referrerPolicy="strict-origin-when-cross-origin"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen

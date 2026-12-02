@@ -277,7 +277,7 @@ const archiveVideos: Video[] = [
   { id: "wf-Ca7bXudw", title: "Cell Block Ghost", zone: "Archive", meta: "1 year ago", note: "A locked room with a voice still inside." },
 ];
 
-const playlistVideos: Video[] = officialPlaylists.flatMap((playlist) =>
+const playlistVideos: Video[] = Array.from(new Map(officialPlaylists.flatMap((playlist) =>
   playlist.videos.map((video) => {
     const archived = archiveVideos.find((item) => item.id === video.id);
     return {
@@ -288,7 +288,7 @@ const playlistVideos: Video[] = officialPlaylists.flatMap((playlist) =>
       playlistId: playlist.id,
     };
   }),
-);
+).map((video) => [video.id, video] as const)).values());
 
 export const videos: Video[] = [
   ...playlistVideos,
