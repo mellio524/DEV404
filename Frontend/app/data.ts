@@ -5,7 +5,7 @@ export const aureliaPlaylist = playlistCatalog[0];
 export const dev404Playlist = playlistCatalog[1];
 export const devpoolPlaylist = playlistCatalog[2];
 
-export type DoorId = "home" | "music" | "videos" | "devpool" | "studios" | "aurelia" | "about";
+export type DoorId = "home" | "music" | "videos" | "devpool" | "game" | "studios" | "aurelia" | "about";
 
 export type NavRoom = {
   id: DoorId;
@@ -56,6 +56,7 @@ export const navRooms: NavRoom[] = [
   { id: "music", title: "Music", href: "/music", subtitle: "Official albums" },
   { id: "videos", title: "Videos", href: "/videos", subtitle: "Visual archive" },
   { id: "devpool", title: "DEVPOOL", href: "/devpool", subtitle: "Hero glitch" },
+  { id: "game", title: "Game", href: "/game", subtitle: "Sound of Combat" },
   { id: "studios", title: "Studios", href: "/studios", subtitle: "Film theatre" },
   { id: "aurelia", title: "Aurelia", href: "/aurelia", subtitle: "Artist file" },
   { id: "about", title: "About", href: "/about", subtitle: "DEV file" },

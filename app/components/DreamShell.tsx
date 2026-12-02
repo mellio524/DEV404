@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { navRooms, sceneImages } from "../data";
@@ -21,10 +21,22 @@ const socialLinks = [
 ];
 
 export function DreamShell({ children }: DreamShellProps) {
+  const shellRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const currentPath = pathname === "/" ? pathname : pathname.replace(/\/$/, "");
   const [phase, setPhase] = useState<"idle" | "closing" | "opening">("opening");
   const [target, setTarget] = useState("DEV 404");
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const updateHeight = () => shellRef.current?.style.setProperty("--measured-nav-height", `${header.getBoundingClientRect().height}px`);
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(header);
+    updateHeight();
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     setPhase("opening");
@@ -47,7 +59,7 @@ export function DreamShell({ children }: DreamShellProps) {
   }
 
   return (
-    <div className={`dev-shell ${phase !== "idle" ? `is-${phase}` : ""}`}>
+    <div ref={shellRef} className={`dev-shell ${phase !== "idle" ? `is-${phase}` : ""}`}>
       <div className="signal-sky" aria-hidden="true" />
       <div className="scan-field" aria-hidden="true" />
       <div className="far-depth" aria-hidden="true">
@@ -60,7 +72,7 @@ export function DreamShell({ children }: DreamShellProps) {
           />
         ))}
       </div>
-      <header className="top-deck dial-deck">
+      <header ref={headerRef} className="top-deck dial-deck">
         <button
           className="brand-lock"
           onClick={() => enterRoom("/", "Home")}
